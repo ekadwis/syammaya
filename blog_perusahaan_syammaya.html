@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusantara Komunikasi — Blog Perusahaan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2240;
+    --gold: #c8963e;
+    --gold-light: #f5e6cc;
+    --cream: #faf7f2;
+    --text: #1a1a2e;
+    --muted: #6b6b80;
+    --white: #ffffff;
+    --border: #e8e0d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--white);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); font-size: 0.88rem;
+    letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23c8963e' opacity='0.15'/%3E%3C/svg%3E") repeat;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold); color: var(--navy);
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: var(--white); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p { color: rgba(255,255,255,0.7); font-size: 1.05rem; max-width: 520px; margin: 0 auto; }
+
+  /* SECTIONS */
+  .section { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--navy); margin-bottom: 2.5rem;
+    border-bottom: 2px solid var(--gold-light); padding-bottom: 1rem;
+  }
+
+  /* PROFIL */
+  .profil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .profil-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+    border-top: 4px solid var(--gold);
+  }
+  .profil-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--navy); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .profil-card h3::before {
+    content: ''; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .profil-card p, .profil-card li {
+    color: var(--muted); font-size: 0.92rem; line-height: 1.8;
+  }
+  .profil-card ul { padding-left: 1.2rem; }
+  .profil-card li { margin-bottom: 4px; }
+
+  .org-chart {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; margin-top: 1.5rem;
+    border-top: 4px solid var(--gold);
+    grid-column: 1 / -1;
+  }
+  .org-chart h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--navy); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .org-chart h3::before {
+    content: ''; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+  }
+  .org-tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .org-box {
+    background: var(--navy); color: var(--white);
+    padding: 10px 28px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 500; text-align: center;
+    min-width: 180px;
+  }
+  .org-box.gold { background: var(--gold); color: var(--navy); }
+  .org-connector { width: 2px; height: 24px; background: var(--border); }
+  .org-row { display: flex; gap: 2rem; align-items: flex-start; }
+  .org-branch { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .org-hline { height: 2px; background: var(--border); flex: 1; }
+  .org-h-wrapper { display: flex; align-items: flex-start; width: 100%; justify-content: center; }
+
+  /* BERITA */
+  .berita-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+  .berita-main { display: flex; flex-direction: column; gap: 1.5rem; }
+  .berita-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; display: flex;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .berita-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(13,34,64,0.1); }
+  .berita-img {
+    width: 200px; min-height: 160px; flex-shrink: 0;
+    background: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .berita-body { padding: 1.5rem; }
+  .berita-tag {
+    display: inline-block;
+    background: var(--gold-light); color: var(--gold);
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; padding: 2px 10px; border-radius: 12px; margin-bottom: 0.6rem;
+  }
+  .berita-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.4;
+  }
+  .berita-body p { color: var(--muted); font-size: 0.88rem; }
+  .berita-meta {
+    font-size: 0.78rem; color: var(--muted); margin-top: 0.8rem;
+    display: flex; gap: 1rem;
+  }
+
+  .berita-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+  .sidebar-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .sidebar-card h4 {
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 1rem;
+  }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 20px; padding: 3px 12px;
+    font-size: 0.78rem; color: var(--muted);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tag:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  /* GALERI */
+  .galeri-wrap { background: var(--navy); padding: 4rem 2rem; }
+  .galeri-inner { max-width: 1100px; margin: 0 auto; }
+  .galeri-inner .section-label { color: var(--gold); }
+  .galeri-inner .section-title { color: var(--white); border-bottom-color: rgba(200,150,62,0.3); }
+  .galeri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .galeri-item {
+    border-radius: 12px; overflow: hidden; position: relative;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(200,150,62,0.2);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    transition: transform 0.2s;
+  }
+  .galeri-item:hover { transform: scale(1.02); }
+  .galeri-item .galeri-icon { font-size: 2.5rem; }
+  .galeri-item p { color: rgba(255,255,255,0.7); font-size: 0.85rem; text-align: center; padding: 0 1rem; }
+  .galeri-item .galeri-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--gold); color: var(--navy);
+    font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .galeri-brosur { grid-column: span 2; aspect-ratio: 16/7; background: var(--gold-light); border: 1px solid var(--border); }
+  .galeri-brosur p { color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: #060f1a; color: rgba(255,255,255,0.5);
+    padding: 3rem 2rem; text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--white); margin-bottom: 0.5rem;
+  }
+  footer .footer-logo span { color: var(--gold); }
+  footer p { font-size: 0.85rem; max-width: 500px; margin: 0 auto; }
+  footer .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin: 1.5rem 0; flex-wrap: wrap; }
+  footer .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.82rem; transition: color 0.2s; }
+  footer .footer-links a:hover { color: var(--gold); }
+
+  /* DIVIDERS */
+  .divider { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+
+  @media (max-width: 768px) {
+    .profil-grid { grid-template-columns: 1fr; }
+    .berita-grid { grid-template-columns: 1fr; }
+    .galeri-grid { grid-template-columns: 1fr 1fr; }
+    .berita-card { flex-direction: column; }
+    .berita-img { width: 100%; height: 140px; }
+    .org-row { flex-wrap: wrap; justify-content: center; }
+    .galeri-brosur { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGASI -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      🏢 Nusantara <span>Komunikasi</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#profil" class="active">Profil</a></li>
+      <li><a href="#berita">Berita</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Perusahaan Komunikasi Terpercaya</div>
+    <h1>Membangun Pesan, <em>Menghubungkan Dunia</em></h1>
+    <p>PT Nusantara Komunikasi — solusi komunikasi strategis dan hubungan masyarakat profesional di era digital Indonesia.</p>
+  </div>
+</section>
+
+<!-- PROFIL PERUSAHAAN -->
+<div id="profil">
+  <div class="section">
+    <p class="section-label">Tentang Kami</p>
+    <h2 class="section-title">Profil Perusahaan</h2>
+
+    <div class="profil-grid">
+      <!-- Visi -->
+      <div class="profil-card">
+        <h3>Visi</h3>
+        <p>
+          Menjadi perusahaan komunikasi dan hubungan masyarakat terdepan di Indonesia yang 
+          dipercaya dalam membangun citra positif, memperkuat koneksi antar pemangku kepentingan, 
+          serta mendorong komunikasi yang bermakna dan bertanggung jawab di era digital.
+        </p>
+      </div>
+
+      <!-- Misi -->
+      <div class="profil-card">
+        <h3>Misi</h3>
+        <ul>
+          <li>Menyediakan layanan komunikasi strategis yang inovatif dan berbasis data.</li>
+          <li>Membangun kepercayaan publik melalui transparansi dan etika komunikasi.</li>
+          <li>Memberdayakan klien dengan literasi media dan strategi digital terkini.</li>
+          <li>Berkontribusi pada ekosistem komunikasi yang sehat di Indonesia.</li>
+        </ul>
+      </div>
+
+      <!-- Bidang Usaha -->
+      <div class="profil-card">
+        <h3>Bidang Usaha</h3>
+        <ul>
+          <li>Konsultasi Hubungan Masyarakat (Public Relations)</li>
+          <li>Manajemen Krisis Komunikasi</li>
+          <li>Strategi Media Sosial & Digital Marketing</li>
+          <li>Penulisan Konten & Press Release</li>
+          <li>Pelatihan Komunikasi Korporat</li>
+          <li>Event & Campaign Management</li>
+        </ul>
+      </div>
+
+      <!-- Profil Singkat -->
+      <div class="profil-card">
+        <h3>Tentang Perusahaan</h3>
+        <p>
+          PT Nusantara Komunikasi berdiri sejak 2018 di Jakarta. Dengan tim yang terdiri dari 
+          profesional komunikasi berpengalaman, kami telah melayani lebih dari 50 klien dari 
+          berbagai sektor industri. Kami percaya bahwa komunikasi yang baik adalah fondasi 
+          dari setiap bisnis yang sukses.
+        </p>
+      </div>
+
+      <!-- Struktur Organisasi -->
+      <div class="org-chart">
+        <h3>Struktur Organisasi</h3>
+        <div class="org-tree">
+          <div class="org-box gold">Direktur Utama<br><small style="font-weight:300;font-size:0.78em">Syammaya Vidya R.</small></div>
+          <div class="org-connector"></div>
+          <div style="display:flex;gap:0;align-items:flex-start;position:relative;">
+            <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:calc(100% - 180px);height:2px;background:var(--border);"></div>
+          </div>
+          <div class="org-row" style="margin-top:0;">
+            <div class="org-branch">
+              <div class="org-connector"></div>
+              <div class="org-box">Manajer PR & Humas</div>
+            </div>
+            <div class="org-branch">
+              <div class="org-connector"></div>
+              <div class="org-box">Manajer Digital Media</div>
+            </div>
+            <div class="org-branch">
+              <div class="org-connector"></div>
+              <div class="org-box">Manajer Kreatif</div>
+            </div>
+            <div class="org-branch">
+              <div class="org-connector"></div>
+              <div class="org-box">Manajer Keuangan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BERITA -->
+<div id="berita">
+  <div class="section">
+    <p class="section-label">Ruang Redaksi</p>
+    <h2 class="section-title">Berita & Informasi Terkini</h2>
+
+    <div class="berita-grid">
+      <div class="berita-main">
+
+        <!-- Berita 1 — Kembangkan dari Press Release Tugas 1 -->
+        <div class="berita-card">
+          <div class="berita-img">📢</div>
+          <div class="berita-body">
+            <span class="berita-tag">Siaran Pers</span>
+            <h3>Nusantara Komunikasi Luncurkan Program Literasi Digital untuk Remaja Indonesia</h3>
+            <p>
+              PT Nusantara Komunikasi resmi meluncurkan program "Digital Wise Indonesia" sebagai 
+              bentuk tanggung jawab sosial perusahaan dalam meningkatkan literasi digital di kalangan 
+              remaja. Program ini hadir sebagai respons terhadap meningkatnya kasus cyberbullying 
+              di platform digital nasional sepanjang tahun 2025.
+            </p>
+            <div class="berita-meta">
+              <span>📅 15 Mei 2025</span>
+              <span>✍️ Tim Redaksi NK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Berita 2 -->
+        <div class="berita-card">
+          <div class="berita-img">🤝</div>
+          <div class="berita-body">
+            <span class="berita-tag">Kemitraan</span>
+            <h3>Kerjasama Strategis dengan Kominfo dalam Kampanye Anti-Cyberbullying Nasional</h3>
+            <p>
+              Sebagai bagian dari komitmen kami membangun ruang digital yang aman, PT Nusantara 
+              Komunikasi menandatangani MoU dengan Kementerian Komunikasi dan Informatika untuk 
+              bersama-sama menjalankan kampanye komunikasi publik bertema keamanan digital.
+            </p>
+            <div class="berita-meta">
+              <span>📅 3 April 2025</span>
+              <span>✍️ Tim Humas NK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Berita 3 -->
+        <div class="berita-card">
+          <div class="berita-img">🏆</div>
+          <div class="berita-body">
+            <span class="berita-tag">Penghargaan</span>
+            <h3>Nusantara Komunikasi Raih Best PR Agency Award di Indonesia PR Summit 2025</h3>
+            <p>
+              Penghargaan bergengsi "Best PR Agency for Social Impact 2025" berhasil diraih oleh 
+              PT Nusantara Komunikasi atas kontribusi nyata dalam kampanye komunikasi sosial yang 
+              berdampak luas bagi masyarakat Indonesia.
+            </p>
+            <div class="berita-meta">
+              <span>📅 20 Februari 2025</span>
+              <span>✍️ Tim Redaksi NK</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <div class="berita-sidebar">
+        <div class="sidebar-card">
+          <h4>Kategori</h4>
+          <div class="tag-cloud">
+            <span class="tag">Siaran Pers</span>
+            <span class="tag">Kampanye</span>
+            <span class="tag">Kemitraan</span>
+            <span class="tag">CSR</span>
+            <span class="tag">Digital</span>
+            <span class="tag">Penghargaan</span>
+            <span class="tag">Event</span>
+            <span class="tag">Media</span>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h4>Kontak Redaksi</h4>
+          <p style="font-size:0.85rem;color:var(--muted);line-height:1.8;">
+            📍 Jl. Sudirman No. 88, Jakarta Pusat<br>
+            📞 (021) 5555-8888<br>
+            ✉️ humas@nusantarakom.id<br>
+            🌐 www.nusantarakom.id
+          </p>
+        </div>
+        <div class="sidebar-card" style="background:var(--navy);">
+          <h4 style="color:var(--gold);">Ikuti Kami</h4>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:2;">
+            📘 /NusantaraKomunikasi<br>
+            📸 @nusantara.kom<br>
+            🐦 @NusantaraKom<br>
+            💼 Nusantara Komunikasi
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALERI -->
+<div id="galeri" class="galeri-wrap">
+  <div class="galeri-inner">
+    <p class="section-label">Dokumentasi</p>
+    <h2 class="section-title">Galeri</h2>
+
+    <div class="galeri-grid">
+
+      <!-- Brosur (dari Tugas 2 - placeholder) -->
+      <div class="galeri-item galeri-brosur">
+        <div class="galeri-badge">Brosur Resmi</div>
+        <div class="galeri-icon">📄</div>
+        <p style="color:var(--navy);font-weight:500;">
+          Brosur PT Nusantara Komunikasi
+        </p>
+        <p style="color:var(--muted);font-size:0.8rem;">
+          Upload brosur dari Tugas 2 di sini
+        </p>
+      </div>
+
+      <!-- Foto Kegiatan 1 -->
+      <div class="galeri-item">
+        <div class="galeri-badge">Foto Kegiatan</div>
+        <div class="galeri-icon">🎤</div>
+        <p>Seminar Literasi Digital "Digital Wise Indonesia" — Mei 2025</p>
+      </div>
+
+      <!-- Foto Kegiatan 2 -->
+      <div class="galeri-item">
+        <div class="galeri-badge">Foto Kegiatan</div>
+        <div class="galeri-icon">📸</div>
+        <p>Workshop Komunikasi Korporat & Media Relations — April 2025</p>
+      </div>
+
+      <!-- Foto Kegiatan 3 (bonus) -->
+      <div class="galeri-item">
+        <div class="galeri-badge">Foto Kegiatan</div>
+        <div class="galeri-icon">🏅</div>
+        <p>Penerimaan Penghargaan Indonesia PR Summit 2025</p>
+      </div>
+
+    </div>
+    <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:1rem;text-align:center;">
+      * Ganti placeholder di atas dengan foto/gambar asli menggunakan fitur upload di Blogger
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">Nusantara <span>Komunikasi</span></p>
+  <div class="footer-links">
+    <a href="#profil">Profil Perusahaan</a>
+    <a href="#berita">Berita</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#">Kebijakan Privasi</a>
+  </div>
+  <p>© 2025 PT Nusantara Komunikasi. Semua hak dilindungi.<br>Jl. Sudirman No. 88, Jakarta Pusat — humas@nusantarakom.id</p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
